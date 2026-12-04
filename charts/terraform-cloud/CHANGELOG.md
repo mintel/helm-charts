@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [v1.28.0] - 2026-12-04
 ### Changed
-- INFRA-53742: Updated the default RDS module for `postgresql` and `mariadb` from 2.0.1 to 5.2.0. The default `terraform.terraformVersion` for both is now `1.9.0`, because 5.x requires Terraform `>= 1.9` and the global default is `1.3.10`. Consumers that pin their own module version are unaffected. Consumers that rely on the defaults pick up 5.2.0 when their Helm release is next rendered and the workspace runs. Review the plan before applying. The `moved` blocks in terraform-aws-rds 5.0.0 only cover the v4 Gruntwork layout (see its `UPGRADE_NOTES.md`), so state created from 2.0.1 is not covered by them.
+- INFRA-53742: Updated the default RDS module for `postgresql` and `mariadb` from 2.0.1 to 5.2.0. The default source is now the `//modules/entrypoint` path, which wraps the root module and provides the AWS provider config. The default `terraform.terraformVersion` for both is now `1.9.0`, because 5.x requires Terraform `>= 1.9` and the global default is `1.3.10`. Consumers that pin their own module version are unaffected. Consumers that rely on the defaults pick up 5.2.0 when their Helm release is next rendered and the workspace runs. Review the plan before applying. The entrypoint's `moves.tf` and the root's 5.0.0 `moved` blocks should carry state from the 2.0.1 root layout, but this has not been checked against live state.
 
 ## [v1.27.0] - 2026-11-25
 ### Changed
