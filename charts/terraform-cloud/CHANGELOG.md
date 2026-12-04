@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.28.0] - 2026-12-04
+### Changed
+- INFRA-53742: Updated the default RDS module for `postgresql` and `mariadb` from 2.0.1 to 5.2.0. The default `terraform.terraformVersion` for both is now `1.9.0`, because 5.x requires Terraform `>= 1.9` and the global default is `1.3.10`. Consumers that pin their own module version are unaffected. Consumers that rely on the defaults pick up 5.2.0 when their Helm release is next rendered and the workspace runs. Review the plan before applying. The `moved` blocks in terraform-aws-rds 5.0.0 only cover the v4 Gruntwork layout (see its `UPGRADE_NOTES.md`), so state created from 2.0.1 is not covered by them.
+
 ## [v1.27.0] - 2026-11-25
 ### Changed
 - INFRA-53807: Updated the Lambda module from 8.0.1 to 8.5.0, which adds `eventbridge_rules`. This also brings in the 8.1.0 to 8.4.2 changes: a per-function concurrent executions alarm, DynamoDB stream triggers and their IAM permissions, provisioned concurrency and image alias support.

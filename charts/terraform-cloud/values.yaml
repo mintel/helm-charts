@@ -680,14 +680,16 @@ mariadb:
   # -- Set ArgoCD syncWave for this resource (default -40)
   # syncWave: -40
   terraform:
-    ### Set Terraform version for this module to overwrite global.TerraformVersion
-    # terraformVersion:
+    ### Set Terraform version for this module to overwrite global.TerraformVersion.
+    ### The default module version (5.x) needs Terraform >= 1.9.
+    # -- Terraform version for this module. Overrides global.terraform.terraformVersion.
+    terraformVersion: "1.9.0"
     module:
       # -- Registry path of the Terraform module used to create the resource
       # (https://app.terraform.io/app/Mintel/registry/modules/private/Mintel/rds/aws)
       source: app.terraform.io/Mintel/rds/aws
       # -- Module version
-      version: "2.0.1"
+      version: "5.2.0"
     # -- Vars to be applied to all instances defined below
     # @default -- See below
     defaultVars:
@@ -812,14 +814,16 @@ postgresql:
   # -- Set to true to create an AWS secret manager external secret with outputs
   outputSecret: true
   terraform:
-    ### Set Terraform version for this module to overwrite global.TerraformVersion
-    # terraformVersion:
+    ### Set Terraform version for this module to overwrite global.TerraformVersion.
+    ### The default module version (5.x) needs Terraform >= 1.9.
+    # -- Terraform version for this module. Overrides global.terraform.terraformVersion.
+    terraformVersion: "1.9.0"
     module:
       # -- Registry path of the Terraform module used to create the resource
       # (https://app.terraform.io/app/Mintel/registry/modules/private/Mintel/rds/aws)
       source: app.terraform.io/Mintel/rds/aws
       # -- Module version
-      version: "2.0.1"
+      version: "5.2.0"
     # -- Vars to be applied to all instances defined below
     # @default -- See below
     defaultVars:

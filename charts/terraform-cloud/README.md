@@ -1,6 +1,6 @@
 # terraform-cloud
 
-![Version: 1.27.0](https://img.shields.io/badge/Version-1.27.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
+![Version: 1.28.0](https://img.shields.io/badge/Version-1.28.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.0.0](https://img.shields.io/badge/AppVersion-2.0.0-informational?style=flat-square)
 
 A Helm chart for provisioning resources using Terraform Cloud
 
@@ -124,14 +124,15 @@ A Helm chart for provisioning resources using Terraform Cloud
 | lambda.terraform.module.version | string | `"8.5.0"` | Module version |
 | mariadb.enabled | bool | `false` | Set to true to create a MariaDB RDS instance |
 | mariadb.outputSecret | bool | `true` | Set to true to create an AWS secret manager external secret with outputs |
-| mariadb.terraform | object | `{"defaultVars":{"engine":"mariadb","engine_version":"10.5","port":3306},"instances":{},"module":{"source":"app.terraform.io/Mintel/rds/aws","version":"2.0.1"}}` | Set ArgoCD syncWave for this resource (default -40) syncWave: -40 |
+| mariadb.terraform | object | `{"defaultVars":{"engine":"mariadb","engine_version":"10.5","port":3306},"instances":{},"module":{"source":"app.terraform.io/Mintel/rds/aws","version":"5.2.0"},"terraformVersion":"1.9.0"}` | Set ArgoCD syncWave for this resource (default -40) syncWave: -40 |
 | mariadb.terraform.defaultVars | object | See below | Vars to be applied to all instances defined below |
 | mariadb.terraform.defaultVars.engine | string | `"mariadb"` | Database engine to use (should always be "mariadb") |
 | mariadb.terraform.defaultVars.engine_version | string | `"10.5"` | MariaDB version |
 | mariadb.terraform.defaultVars.port | int | `3306` | MariaDB port |
 | mariadb.terraform.instances | object | `{}` | A map of instance names => variable key/value pairs to be sent to the terraform module. The values in `defaultVars` will be applied to every instance if not explicitly defined here. |
 | mariadb.terraform.module.source | string | `"app.terraform.io/Mintel/rds/aws"` | Registry path of the Terraform module used to create the resource (https://app.terraform.io/app/Mintel/registry/modules/private/Mintel/rds/aws) |
-| mariadb.terraform.module.version | string | `"2.0.1"` | Module version |
+| mariadb.terraform.module.version | string | `"5.2.0"` | Module version |
+| mariadb.terraform.terraformVersion | string | `"1.9.0"` | Terraform version for this module. Overrides global.terraform.terraformVersion. |
 | memcached.enabled | bool | `false` | Set to true to create a memcached Elasticache resource |
 | memcached.outputSecret | bool | `true` | Set to true to create an AWS secret manager external secret with outputs |
 | memcached.terraform | object | `{"defaultVars":{"instance_type":"cache.t4g.micro","num_cache_nodes":1},"instances":{},"module":{"source":"app.terraform.io/Mintel/memcached/aws","version":"1.0.3"}}` | Set ArgoCD syncWave for this resource (default -40) syncWave: -40 |
@@ -156,7 +157,8 @@ A Helm chart for provisioning resources using Terraform Cloud
 | postgresql.terraform.defaultVars.port | int | `5432` | PostgreSQL port |
 | postgresql.terraform.instances | object | `{}` | A map of instance names => variable key/value pairs to be sent to the terraform module. The values in `defaultVars` will be applied to every instance if not explicitly defined here. |
 | postgresql.terraform.module.source | string | `"app.terraform.io/Mintel/rds/aws"` | Registry path of the Terraform module used to create the resource (https://app.terraform.io/app/Mintel/registry/modules/private/Mintel/rds/aws) |
-| postgresql.terraform.module.version | string | `"2.0.1"` | Module version |
+| postgresql.terraform.module.version | string | `"5.2.0"` | Module version |
+| postgresql.terraform.terraformVersion | string | `"1.9.0"` | Terraform version for this module. Overrides global.terraform.terraformVersion. |
 | redis.enabled | bool | `false` | Set to true to create a Redis Elasticache resource |
 | redis.outputSecret | bool | `true` | Set to true to create an AWS secret manager external secret with outputs |
 | redis.terraform | object | `{"defaultVars":{},"instances":{},"module":{"source":"app.terraform.io/Mintel/redis/aws","version":"1.3.0"}}` | Set ArgoCD syncWave for this resource (default -40) syncWave: -40 |
