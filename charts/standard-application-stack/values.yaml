@@ -1078,6 +1078,15 @@ jobsOnly: false
 jobs:
   []
 
+bedrock:
+  enabled: false
+  # -- set outputSecret to true to allow TF Cloud chart create ExternalSecrets
+  outputSecret: true
+  #  secretNameOverride: ""
+  #  secretPathOverride: ""
+  #  secretRefreshIntervalOverride: ""
+  #  secretStoreRefOverride: ""
+
 dynamodb:
   enabled: false
   # -- set outputSecret to true to allow TF Cloud chart create ExternalSecrets
