@@ -227,6 +227,10 @@ spec:
               {{- end }}
               {{- end }}
             {{- else }}
+              {{- if (and .Values.bedrock .Values.bedrock.enabled) }}
+            - secretRef:
+                name: {{ .Values.bedrock.secretNameOverride | default (include "mintel_common.defaultBedrockSecretName" .) }}
+              {{- end }}
               {{- if (and .Values.dynamodb .Values.dynamodb.enabled) }}
             - secretRef:
                 name: {{ .Values.dynamodb.secretNameOverride | default (include "mintel_common.defaultDynamodbSecretName" .) }}
