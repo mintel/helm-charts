@@ -1,6 +1,6 @@
 # standard-application-stack
 
-![Version: 11.5.0](https://img.shields.io/badge/Version-11.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
+![Version: 11.6.0](https://img.shields.io/badge/Version-11.6.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)
 
 A generic chart to support most common application requirements
 
@@ -33,6 +33,8 @@ A generic chart to support most common application requirements
 | autoscaling.mimir.customHeaders | string | `""` | Optional custom headers to send to Mimir |
 | autoscaling.mimir.enabled | bool | `true` | Enable Mimir integration for KEDA prometheus triggers |
 | autoscaling.mimir.serverAddress | string | `""` | Mimir server address (e.g. https://mimir.monitoring.svc:8080) |
+| bedrock.enabled | bool | `false` |  |
+| bedrock.outputSecret | bool | `true` | set outputSecret to true to allow TF Cloud chart create ExternalSecrets |
 | celery | object | `{"args":["celery"],"enabled":false,"liveness":{"enabled":false},"metrics":{"enabled":true,"port":"metrics"},"podDisruptionBudget":{"enabled":true,"minAvailable":"50%","unhealthyPodEvictionPolicy":"AlwaysAllow"},"readiness":{"enabled":false},"replicas":2,"resources":{"limits":{},"requests":{}},"startup":{"failureThreshold":60,"methodOverride":{},"periodSeconds":5}}` | Configure celery deployment Defaults to same image as main deployment but with the "celery" argument |
 | celery.args | list | `["celery"]` | Arguments to the celery container |
 | celery.enabled | bool | `false` | Set to true to enable a celery deployment |

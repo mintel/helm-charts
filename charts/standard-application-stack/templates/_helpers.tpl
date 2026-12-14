@@ -204,6 +204,14 @@ Create a default dynamodb external secret name.
 {{- end -}}
 
 {{/*
+Create a default bedrock external secret name.
+*/}}
+{{- define "mintel_common.defaultBedrockSecretName" -}}
+{{- $fullname := include "mintel_common.fullname" . }}
+{{- printf "%s-bedrock" $fullname }}
+{{- end -}}
+
+{{/*
 Create a default redis external secret name.
 */}}
 {{- define "mintel_common.defaultRedisSecretName" -}}
@@ -287,6 +295,9 @@ Build comma separated list of secrets
      {{- end }}
   {{- end }}
 {{- else }}
+    {{- if (and .Values.bedrock .Values.bedrock.enabled) }}
+    {{- $secretList = append $secretList (.Values.bedrock.secretNameOverride | default (include "mintel_common.defaultBedrockSecretName" .)) -}}
+    {{- end }}
     {{- if (and .Values.dynamodb .Values.dynamodb.enabled) }}
     {{- $secretList = append $secretList (.Values.dynamodb.secretNameOverride | default (include "mintel_common.defaultDynamodbSecretName" .)) -}}
     {{- end }}
@@ -531,7 +542,7 @@ topologySpreadConstraints:
 
 {{/* Supported resources */}}
 {{- define "mintel_common.terraformCloudResources" -}}
-{{- $terraformCloudResources := (list "dynamodb" "mariadb" "memcached" "opensearch" "postgresql" "redis" "s3" "sqs") -}}
+{{- $terraformCloudResources := (list "bedrock" "dynamodb" "mariadb" "memcached" "opensearch" "postgresql" "redis" "s3" "sqs") -}}
 {{ $terraformCloudResources | sortAlpha | uniq | compact | join ","}}
 {{- end -}}
 

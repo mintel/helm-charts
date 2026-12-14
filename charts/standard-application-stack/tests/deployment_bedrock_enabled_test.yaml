@@ -1,0 +1,129 @@
+suite: Test Bedrock Enabled Deployment
+templates:
+  - deployment.yaml
+release:
+  namespace: test-namespace
+tests:
+  - it: Check Bedrock envfrom secretRef is present
+    set:
+      global.clusterEnv: qa
+      global.name: test-app
+      bedrock.enabled: true
+      # Disable default application secret
+      externalSecret.enabled: false
+    asserts:
+      - matchSnapshot: {} # Check for regressions and unexpected changes.
+      - isKind:
+          of: Deployment
+      - equal:
+          path: metadata.namespace
+          value: test-namespace
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[0].secretRef.name
+          value: test-app-bedrock
+  - it: Check Bedrock secretName Override
+    set:
+      global.clusterEnv: qa
+      global.name: test-app
+      bedrock.enabled: true
+      bedrock.secretNameOverride: overrideName
+      # Disable default application secret
+      externalSecret.enabled: false
+    asserts:
+      - matchSnapshot: {} # Check for regressions and unexpected changes.
+      - isKind:
+          of: Deployment
+      - equal:
+          path: metadata.namespace
+          value: test-namespace
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[0].secretRef.name
+          value: overrideName
+      - equal:
+          path: metadata.annotations["secret.reloader.stakater.com/reload"]
+          value: overrideName
+  - it: Check Bedrock envfrom secretRef is present for local environment
+    set:
+      global.clusterEnv: local
+      global.name: test-app
+      bedrock.enabled: true
+      # Disable default application secret
+      externalSecret.enabled: false
+    asserts:
+      - matchSnapshot: {} # Check for regressions and unexpected changes.
+      - isKind:
+          of: Deployment
+      - equal:
+          path: metadata.namespace
+          value: test-namespace
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: metadata.annotations["secret.reloader.stakater.com/reload"]
+          value: test-app-bedrock
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[0].secretRef.name
+          value: test-app-bedrock
+  - it: Check Bedrock envfrom secretRef is present when TF Cloud external secrets are enabled
+    set:
+      global.clusterEnv: qa
+      global.name: test-app
+      global.terraform.externalSecrets: true
+      global.clusterName: cluster1
+      global.clusterRegion: eu-west-1
+      global.owner: sre
+      global.partOf: test-project
+      bedrock:
+        enabled: true
+        outputSecret: true
+      # Disable default application secret
+      externalSecret.enabled: false
+    asserts:
+      - matchSnapshot: {} # Check for regressions and unexpected changes.
+      - isKind:
+          of: Deployment
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[0].secretRef.name
+          value: test-app-bedrock
+      - equal:
+          path: metadata.annotations["secret.reloader.stakater.com/reload"]
+          value: test-app-bedrock
+  - it: Check Bedrock envfrom secretRef is present for multiple instances when TF Cloud external secrets are enabled
+    set:
+      global.clusterEnv: qa
+      global.name: test-app
+      global.terraform.externalSecrets: true
+      global.clusterName: cluster1
+      global.clusterRegion: eu-west-1
+      global.owner: sre
+      global.partOf: test-project
+      bedrock:
+        enabled: true
+        outputSecret: true
+        terraform:
+          instances:
+            model-a: {}
+            model-b: {}
+      # Disable default application secret
+      externalSecret.enabled: false
+    asserts:
+      - matchSnapshot: {} # Check for regressions and unexpected changes.
+      - isKind:
+          of: Deployment
+      - hasDocuments:
+          count: 1
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[0].secretRef.name
+          value: model-a-bedrock
+      - equal:
+          path: spec.template.spec.containers[0].envFrom[1].secretRef.name
+          value: model-b-bedrock
+      - equal:
+          path: metadata.annotations["secret.reloader.stakater.com/reload"]
+          value: model-a-bedrock,model-b-bedrock
