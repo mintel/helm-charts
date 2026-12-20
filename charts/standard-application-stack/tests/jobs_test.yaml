@@ -283,6 +283,11 @@ tests:
         equal:
           path: metadata.name
           value: testGlobalName-testJobName
+      # kubelock needs the API token to authenticate as the Job's Service Account
+      - documentIndex: 1
+        equal:
+          path: automountServiceAccountToken
+          value: true
       # Test that a Role unique to the Job gets created
       - documentIndex: 2
         isKind:
@@ -396,3 +401,22 @@ tests:
       - equal:
           path: spec.backoffLimit
           value: 0
+  - it: Does not automount the token for an IRSA-only Job Service Account
+    set:
+      global.clusterEnv: testClusterEnv
+      global.name: testGlobalName
+      image.registry: registry.example.com
+      image.repository: test/image/repo
+      image.tag: someTag
+      jobs:
+        - name: testJobName
+          irsa:
+            enabled: true
+    asserts:
+      - documentIndex: 1
+        isKind:
+          of: ServiceAccount
+      - documentIndex: 1
+        equal:
+          path: automountServiceAccountToken
+          value: false
