@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v12.0.0] - 2026-12-20
+### Changed
+- **BREAKING:** ServiceAccounts no longer automount the Kubernetes API token by default. `automountServiceAccountToken` is now `true` only when the service account has RBAC bound to it: `kubelock.enabled`, non-empty `serviceAccount.roles` or non-empty `serviceAccount.clusterRoles` (for Job service accounts, the job's own `kubelock.enabled`). IRSA / EKS Pod Identity are unaffected as they use their own projected token. Workloads that call the Kubernetes API through RBAC not declared in this chart (e.g. bindings managed elsewhere, admission-injected sidecars) must set `serviceAccount.automountServiceAccountToken: true` explicitly.
+### Fixed
+- `serviceAccount.automountServiceAccountToken: false` is now respected; previously `| default true` rendered `true` regardless.
+
 ## [v11.6.0] - 2026-12-10
 ### Added
 - Support `bedrock` Terraform Cloud resource: when `bedrock.enabled` and `bedrock.outputSecret` are true (and `global.terraform.externalSecrets` is true), the `<name>-bedrock` secret is added to `envFrom` and Stakater Reloader annotations automatically.

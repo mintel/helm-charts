@@ -255,8 +255,10 @@ serviceAccount:
     enabled: false
     # -- Override for last component of role-arn, ie: accountid-clusterName-namespace-{nameOverride}
     nameOverride: ""
-  # -- Whether to automount the service account token or not
-  automountServiceAccountToken: true
+  # -- (bool) Whether to automount the service account token. When unset, the token is only mounted if the
+  # service account has RBAC bound to it (`kubelock.enabled`, `serviceAccount.roles` or `serviceAccount.clusterRoles`).
+  # IRSA / EKS Pod Identity do not need it. Set explicitly to override.
+  # automountServiceAccountToken: false
 
   # # -- ArgoCD settings
   # argo:

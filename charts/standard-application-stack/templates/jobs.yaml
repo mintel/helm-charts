@@ -129,7 +129,7 @@ spec:
 
 {{- if $serviceAccountEnabled }}
 ---
-{{- $serviceAccountConfig := dict "name" $jobName "argo" .argo "irsa" .irsa }}
+{{- $serviceAccountConfig := dict "name" $jobName "argo" .argo "irsa" .irsa "kubelock" (.kubelock.enabled | default false) }}
 {{- include "mintel_common.serviceAccount" (list $ $serviceAccountConfig) }}
 
 {{/* Per-job kubelock RBAC when jobs[].kubelock.enabled (or jobDefaults.kubelock.enabled).
